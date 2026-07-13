@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Choose a Review — {{ business_name }}</title>
+  <meta name="description" content="Pick the review that best describes your experience." />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <main class="page">
+    <div class="container container--wide">
+
+      <header class="responses-header">
+        <h1 class="heading">Choose a review</h1>
+        <p class="subheading">Pick the one that feels most like you.</p>
+      </header>
+
+      <!-- Review cards are rendered dynamically by responses.js -->
+      <section
+        class="review-list"
+        id="review-list"
+        aria-label="Suggested reviews"
+      ></section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+    <span id="toast-message">Review copied successfully!</span>
+    <span class="toast__countdown" id="toast-countdown"></span>
+  </div>
+
+  <script>
+    // Passed from Django view context into responses.js
+    window.APP_CONFIG = {
+      reviews: {{ reviews|safe }},
+      googleReviewUrl: "{{ google_review_url }}"
+    };
+  </script>
+  <script src="{% static 'js/responses.js' %}"></script>
+</body>
+</html>

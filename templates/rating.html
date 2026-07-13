@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{ business_name }} — Share Your Experience</title>
+  <meta name="description" content="Rate your experience with {{ business_name }}." />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- Business Identity -->
+      <header class="business-header">
+        <img
+          class="business-logo"
+          src="{{ business_logo_url }}"
+          alt="{{ business_name }} logo"
+        />
+        <p class="business-name">{{ business_name }}</p>
+      </header>
+
+      <!-- Rating Card -->
+      <section class="rating-card card" aria-labelledby="rating-heading">
+        <h1 class="heading" id="rating-heading">How was your experience?</h1>
+        <p class="subheading">Your feedback helps us improve.</p>
+
+        <!-- Star Rating -->
+        <div
+          class="star-rating"
+          id="star-rating"
+          role="radiogroup"
+          aria-label="Rate your experience from 1 to 5 stars"
+        >
+          <button
+            type="button"
+            class="star"
+            data-value="1"
+            role="radio"
+            aria-checked="false"
+            aria-label="1 star"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.8 5.8 21.5l1.6-7L2 9.8l7.1-.7L12 2.5z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="star"
+            data-value="2"
+            role="radio"
+            aria-checked="false"
+            aria-label="2 stars"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.8 5.8 21.5l1.6-7L2 9.8l7.1-.7L12 2.5z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="star"
+            data-value="3"
+            role="radio"
+            aria-checked="false"
+            aria-label="3 stars"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.8 5.8 21.5l1.6-7L2 9.8l7.1-.7L12 2.5z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="star"
+            data-value="4"
+            role="radio"
+            aria-checked="false"
+            aria-label="4 stars"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.8 5.8 21.5l1.6-7L2 9.8l7.1-.7L12 2.5z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="star"
+            data-value="5"
+            role="radio"
+            aria-checked="false"
+            aria-label="5 stars"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.8 5.8 21.5l1.6-7L2 9.8l7.1-.7L12 2.5z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-content">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-text">Generating personalized reviews...</p>
+    </div>
+  </div>
+
+  <script>
+    // Passed from Django view context into rating.js
+    window.APP_CONFIG = {
+      generateReviewsUrl: "{% url 'generate_reviews' %}",
+      csrfToken: "{{ csrf_token }}"
+    };
+  </script>
+  <script src="{% static 'js/rating.js' %}"></script>
+</body>
+</html>
